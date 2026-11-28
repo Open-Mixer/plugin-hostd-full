@@ -25,7 +25,7 @@ Requires: omx-plugins >= 0.19.3
 Requires: plugin-qualify >= 0.20.1
 Recommends: omx-panel >= 0.13.0
 # recommended until the package is in the channel: a hard dependency now would leave plugin-hostd-full uninstallable
-Recommends: plugin-qualification-records >= 2026110902
+Recommends: plugin-qualification-db-base >= 2026110902
 
 %description
 Installs plugin-hostd with everything it runs plugins with: omx-clap-host,
