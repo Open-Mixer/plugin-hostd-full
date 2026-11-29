@@ -154,8 +154,8 @@ jobs:
       - uses: Open-Mixer/.github/.github/actions/add-openmixer@main
         with:
           # a pull request into devel, or a dispatch off main, in a wave reads that wave's devel channel and its base above staging
-          devel-channel: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || (startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) && vars.OMX_DEVEL_CHANNEL || '' }}
-          devel-base: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || (startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) && vars.OMX_DEVEL_BASE || '' }}
+          devel-channel: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || ((startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'))) && vars.OMX_DEVEL_CHANNEL || '' }}
+          devel-base: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || ((startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'))) && vars.OMX_DEVEL_BASE || '' }}
       - run: bash tools/full-install-check.sh deb "$GITHUB_REF_NAME" ${{ matrix.mode }}
 
   full-rpm:
@@ -179,6 +179,6 @@ jobs:
       - uses: Open-Mixer/.github/.github/actions/add-openmixer@main
         with:
           # a pull request into devel, or a dispatch off main, in a wave reads that wave's devel channel and its base above staging
-          devel-channel: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || (startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) && vars.OMX_DEVEL_CHANNEL || '' }}
-          devel-base: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || (startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')) && vars.OMX_DEVEL_BASE || '' }}
+          devel-channel: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || ((startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'))) && vars.OMX_DEVEL_CHANNEL || '' }}
+          devel-base: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/devel') || ((startsWith(github.event_name, 'pull_request') && github.base_ref == 'devel') || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'))) && vars.OMX_DEVEL_BASE || '' }}
       - run: bash tools/full-install-check.sh rpm "$GITHUB_REF_NAME" ${{ matrix.mode }}
