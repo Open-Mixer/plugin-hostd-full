@@ -21,7 +21,7 @@ Depends: plugin-hostd (>= 0.20.8~),
          plugin-qualify (>= 0.20.1~),
          ${misc:Depends}
 Recommends: omx-panel (>= 0.13.0~),
-            plugin-qualification-records (>= 2026110902~)
+            plugin-qualification-db-base (>= 2026110902~)
 Description: whole plugin host stack: daemon, workers, plugins, qualifier
  Installs plugin-hostd with everything it runs plugins with: omx-clap-host,
  the CLAP worker that also runs LV2 plugins through its adapter, the OpenMixer

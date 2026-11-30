@@ -9,7 +9,7 @@ import os, re, sys, tempfile
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 SPEC, CONTROL = "packaging/plugin-hostd-full.spec", "debian/control"
-WANT = {"plugin-hostd", "plugin-hostd-protocol", "omx-clap-host", "omx-plugins", "plugin-qualify", "omx-panel", "plugin-qualification-records"}
+WANT = {"plugin-hostd", "plugin-hostd-protocol", "omx-clap-host", "omx-plugins", "plugin-qualify", "omx-panel", "plugin-qualification-db-base"}
 
 
 def read(root, path):
@@ -78,7 +78,7 @@ def planted():
         "plugin-hostd pinned": (SPEC, spec.replace("Requires: plugin-hostd >= 0.20.8",
                                                     "Requires: plugin-hostd = %{version}-%{release}")),
         "the spec and the deb apart": (CONTROL, control.replace("plugin-qualify (>= 0.20.1~)", "plugin-qualify (>= 0.20.2~)")),
-        "a dependency dropped": (CONTROL, control.replace("omx-panel (>= 0.13.0~),\n            plugin-qualification-records (>= 2026110902~)",
+        "a dependency dropped": (CONTROL, control.replace("omx-panel (>= 0.13.0~),\n            plugin-qualification-db-base (>= 2026110902~)",
                                                           "omx-panel (>= 0.13.0~)")),
     }
     missed = []
