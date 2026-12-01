@@ -1,5 +1,5 @@
 Name: plugin-hostd-full
-Version: 0.20.9
+Version: 0.20.10
 Release: 1%{?dist}
 License: GPL-3.0-or-later
 Summary: Whole plugin host stack: daemon, workers, plugins, qualifier
@@ -52,6 +52,10 @@ make check
 %doc README.md
 
 %changelog
+* Mon Nov 30 2026 Pau Aliagas <linuxnow@gmail.com> - 0.20.10-1
+- rebuilt against omx-clap 0.37.0 (ABI 23: the CLAP instance and stage
+  layouts change, omx-clap-core#278), in the devel wave that builds it
+
 * Sat Nov 28 2026 Pau Aliagas <linuxnow@gmail.com> - 0.20.9-1
 - A merge to devel publishes the real package to staging (#29).
 

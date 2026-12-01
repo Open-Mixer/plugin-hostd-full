@@ -1,3 +1,10 @@
+plugin-hostd-full (0.20.10) unstable; urgency=medium
+
+  * rebuilt against omx-clap 0.37.0 (ABI 23: the CLAP instance and stage
+    layouts change, omx-clap-core#278), in the devel wave that builds it
+
+ -- Pau Aliagas <linuxnow@gmail.com>  Mon, 30 Nov 2026 11:40:11 +0100
+
 plugin-hostd-full (0.20.9) unstable; urgency=medium
 
   * A merge to devel publishes the real package to staging (#29).
