@@ -18,7 +18,7 @@ concurrency:
 jobs:
   rpm:
     name: RPM (fc45), built as the release builds it
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || vars.OMX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     container:
       image: fedora:45
@@ -30,7 +30,7 @@ jobs:
 
   deb:
     name: DEB (trixie), built and linted as the release builds it
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || vars.OMX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     container:
       image: debian:trixie
