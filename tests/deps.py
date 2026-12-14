@@ -8,7 +8,7 @@ import os, re, sys, tempfile
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 SPEC, CONTROL = "packaging/plugin-hostd-full.spec", "debian/control"
-WANT = {"plugin-hostd", "plugin-hostd-protocol", "omx-clap-host", "omx-plugins", "plugin-qualify", "omx-panel", "plugin-qualification-records"}
+WANT = {"plugin-hostd", "plugin-hostd-protocol", "omx-clap-host", "omx-plugins", "plugin-qualification", "omx-panel", "plugin-qualification-db-base"}
 
 
 def read(root, path):
@@ -67,12 +67,12 @@ def planted():
                                                 "Requires: (omx-clap-host with omx-clap-host < 0.34)\n")),
         "plugin-hostd pinned": (SPEC, spec.replace("Requires: plugin-hostd\n",
                                                     "Requires: plugin-hostd = %{version}-%{release}\n")),
-        "a dated records floor (deb)": (CONTROL, control.replace("plugin-qualification-records",
-                                                                 "plugin-qualification-records (>= 2026110902~)")),
-        "the spec and the deb apart": (CONTROL, control.replace("Recommends: omx-panel,\n            plugin-qualification-records",
-                                                                "Recommends: plugin-qualification-records")
-                                                       .replace("plugin-qualify,", "plugin-qualify,\n         omx-panel,")),
-        "a dependency dropped": (CONTROL, control.replace("Recommends: omx-panel,\n            plugin-qualification-records",
+        "a dated records floor (deb)": (CONTROL, control.replace("plugin-qualification-db-base",
+                                                                 "plugin-qualification-db-base (>= 2026110902~)")),
+        "the spec and the deb apart": (CONTROL, control.replace("Recommends: omx-panel,\n            plugin-qualification-db-base",
+                                                                "Recommends: plugin-qualification-db-base")
+                                                       .replace("plugin-qualification,", "plugin-qualification,\n         omx-panel,")),
+        "a dependency dropped": (CONTROL, control.replace("Recommends: omx-panel,\n            plugin-qualification-db-base",
                                                           "Recommends: omx-panel")),
     }
     missed = []

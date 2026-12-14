@@ -15,7 +15,7 @@
 #           omx-clap-host, which links it to embed a plugin's window; nodejs only for plugin-qualify and omx-contract
 #           (and Debian's node-* modules of nodejs itself).
 # Both: plugin-hostd-full is <version> and plugin-hostd is installed (plugin-hostd-full is its own repository, released
-# last in each wave, and names no version of plugin-hostd: the channel's build is what installs), and plugin-qualification-records is the build of this machine's architecture,
+# last in each wave, and names no version of plugin-hostd: the channel's build is what installs), and plugin-qualification-db-base is the build of this machine's architecture,
 # holding the sets of its class (rpi5 on arm64/aarch64, x86-64 on amd64/x86_64). The channel must already be configured (add-openmixer); Pages
 # serves a fresh publish a little late, so the install is retried before it is called broken.
 set -euo pipefail
@@ -86,11 +86,11 @@ done
 version_is "$(version_of plugin-hostd-full)" "$ver" || fail "plugin-hostd-full is $(version_of plugin-hostd-full), not $ver"
 echo "plugin-hostd $(version_of plugin-hostd), the channel's build"
 
-# plugin-qualification-records: one package, built per architecture; the one installed is this machine's, and holds
+# plugin-qualification-db-base: one package, built per architecture; the one installed is this machine's, and holds
 # the sets of this machine's class
 # (recommended until the package is in the channel: required in a default install once the channel has it, checked
 # whenever it is installed)
-records=plugin-qualification-records
+records=plugin-qualification-db-base
 # in the channel means a candidate for this machine's architecture (tools/records-candidate.sh)
 have=$(bash "$(dirname "$0")/records-candidate.sh" "$kind" "$records")
 if [ "$mode" = default ] && [ -n "$have" ]; then installed "$records" || fail "$records, recommended and in the channel, is not installed"; fi

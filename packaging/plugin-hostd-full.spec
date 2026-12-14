@@ -21,15 +21,15 @@ Requires: plugin-hostd
 Requires: plugin-hostd-protocol
 Requires: omx-clap-host
 Requires: omx-plugins
-Requires: plugin-qualify
+Requires: plugin-qualification
 Recommends: omx-panel
 # recommended until the package is in the channel: a hard dependency now would leave plugin-hostd-full uninstallable
-Recommends: plugin-qualification-records
+Recommends: plugin-qualification-db-base
 %description
-Installs plugin-hostd with everything it runs plugins with: omx-clap-host,
-the CLAP worker that also runs LV2 plugins through its adapter, the OpenMixer
-plugins, plugin-qualify, which measures each installed plugin before it is
-trusted live, and the qualification records of this machine's class, so the
+Installs plugin-hostd with everything it runs plugins with: omx-clap-host, the
+CLAP worker that also runs LV2 plugins through its adapter, the OpenMixer
+plugins, plugin-qualification, which measures each installed plugin before it
+is trusted live, and the qualification records of this machine's class, so the
 plugins measured on a machine like this one are taken from the records.
 
 omx-panel, the plugin panels in a browser, is a weak dependency. Install with

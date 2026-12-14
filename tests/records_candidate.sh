@@ -11,7 +11,7 @@ fail=0
 mkdir -p "$t/bin"
 cat > "$t/bin/apt-cache" <<'S'
 #!/bin/bash
-# a flat repository holding plugin-qualification-records for $ARCHES only
+# a flat repository holding plugin-qualification-db-base for $ARCHES only
 name=${2%%:*} arch=${2#*:}; [ "$arch" = "$2" ] && arch=
 for a in $ARCHES; do
     if [ -z "$arch" ] || [ "$arch" = "$a" ]; then
@@ -28,7 +28,7 @@ cat > "$t/bin/dnf" <<'S'
 #!/bin/bash
 # repoquery: the package for each of $ARCHES, filtered by --arch when given
 want=; while [ $# -gt 0 ]; do [ "$1" = --arch ] && { want=$2; shift; }; shift; done
-for a in $ARCHES; do [ -z "$want" ] || [ "$want" = "$a" ] && echo "plugin-qualification-records-0:2026110901-1.fc44.$a"; done; true
+for a in $ARCHES; do [ -z "$want" ] || [ "$want" = "$a" ] && echo "plugin-qualification-db-base-0:2026110901-1.fc44.$a"; done; true
 S
 cat > "$t/bin/uname" <<'S'
 #!/bin/bash
@@ -43,5 +43,5 @@ check "deb: recommended, published for arm64 only, is not in the channel on amd6
 check "deb: published for amd64 is in the channel on amd64" 2026110901 deb amd64 x86_64 "arm64 amd64"
 check "deb: published for arm64 is in the channel on arm64" 2026110901 deb arm64 aarch64 arm64
 check "rpm: published for aarch64 only is not in the channel on x86_64" "" rpm amd64 x86_64 aarch64
-check "rpm: published for x86_64 is in the channel on x86_64" "plugin-qualification-records-0:2026110901-1.fc44.x86_64" rpm amd64 x86_64 "aarch64 x86_64"
+check "rpm: published for x86_64 is in the channel on x86_64" "plugin-qualification-db-base-0:2026110901-1.fc44.x86_64" rpm amd64 x86_64 "aarch64 x86_64"
 exit $fail
