@@ -4,7 +4,7 @@
 #
 #   tools/records-candidate.sh deb|rpm [<package>]
 #
-# The version of <package> (plugin-qualification-records) the channel offers FOR THIS MACHINE'S ARCHITECTURE, or
+# The version of <package> (plugin-qualification-db-base) the channel offers FOR THIS MACHINE'S ARCHITECTURE, or
 # nothing. A flat apt repository lists every architecture's build in one Packages file, so `apt-cache policy <name>`
 # answers with another architecture's candidate (name:arm64) when this one has none: a Recommends published for
 # another architecture only is not "in the channel" here, and apt rightly does not install it (plugin-hostd 0.20.1's

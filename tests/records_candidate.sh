@@ -11,7 +11,7 @@ fail=0
 mkdir -p "$t/bin"
 cat > "$t/bin/apt-cache" <<'S'
 #!/bin/bash
-# a flat repository holding plugin-qualification-records for $ARCHES only
+# a flat repository holding plugin-qualification-db-base for $ARCHES only
 name=${2%%:*} arch=${2#*:}; [ "$arch" = "$2" ] && arch=
 for a in $ARCHES; do
     if [ -z "$arch" ] || [ "$arch" = "$a" ]; then
