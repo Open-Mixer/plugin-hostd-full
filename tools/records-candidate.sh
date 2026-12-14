@@ -10,7 +10,7 @@
 # another architecture only is not "in the channel" here, and apt rightly does not install it (plugin-hostd 0.20.1's
 # full install check on amd64 failed on exactly that).
 set -euo pipefail
-kind=$1 pkg=${2:-plugin-qualification-records}
+kind=$1 pkg=${2:-plugin-qualification-db-base}
 case $kind in
     deb)
         have=$(apt-cache policy "$pkg:$(dpkg --print-architecture)" 2>/dev/null | awk '/Candidate:/ {print $2; exit}')
